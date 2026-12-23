@@ -1,0 +1,164 @@
+{
+  "app": {
+    "name": "LokSeva AI",
+    "englishName": "लोकसेवा AI",
+    "tagline": "Maharashtra Income Certificate Workflow Assistant",
+    "subtitle": "Marathi-first AI-assisted workflow for field workers",
+    "demoBadge": "Demo Version",
+    "disclaimerTitle": "Important Notice:",
+    "disclaimerText": "This is an independent demonstration application only. It is not an official government portal and is not affiliated with the Government of Maharashtra."
+  },
+  "roles": {
+    "CLERK": "Clerk (Initial Scrutiny)",
+    "SENIOR_CLERK": "Senior Clerk (Verification)",
+    "APPROVING_OFFICER": "Approving Officer (Final Decision)"
+  },
+  "auth": {
+    "jwtBadge": "Secured JWT Login",
+    "checkingSession": "Verifying your session...",
+    "signingIn": "Signing in...",
+    "fieldsRequired": "Please enter both email and password.",
+    "invalidCredentials": "Invalid email or password.",
+    "loginError": "Login failed. Please make sure the backend API is running.",
+    "accessDeniedTitle": "Access Denied",
+    "accessDeniedDesc": "Your officer role does not have permission to open this page.",
+    "demoAccountsTitle": "Demo Officer Accounts (click to fill)",
+    "demoPasswordNote": "Password for all demo accounts:"
+  },
+  "common": {
+    "language": "Language",
+    "marathi": "मराठी",
+    "english": "English",
+    "phaseBadge": "Phase 1 — Foundation",
+    "comingSoon": "Coming in next phase",
+    "viewAll": "View All",
+    "searchPlaceholder": "Search application ID or name...",
+    "backToDashboard": "Back to Dashboard",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "notifications": "Notifications",
+    "profileRole": "Talathi / Field Officer",
+    "demoUser": "Officer (Demo)",
+    "logout": "Sign Out",
+    "status": "Status",
+    "date": "Date",
+    "action": "Action",
+    "apiOnline": "API Online",
+    "apiOffline": "API Offline",
+    "apiChecking": "Checking API...",
+    "dbConnected": "MySQL Connected",
+    "dbDisconnected": "MySQL Not Connected Yet"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "applications": "Applications",
+    "newApplication": "New Application",
+    "verification": "Verification",
+    "aiAssistant": "AI Assistant",
+    "reports": "Reports",
+    "settings": "Settings",
+    "login": "Login Page"
+  },
+  "login": {
+    "badge": "Income Certificate Demo Workflow",
+    "title": "Welcome to LokSeva AI",
+    "subtitle": "Use your demo workspace to preview the dashboard layout.",
+    "heroTitle": "Fast, clear, Marathi-first certificate workflows",
+    "heroDesc": "A modern demonstration portal crafted for income certificate intake, document verification, and AI-assisted field reviews in Maharashtra.",
+    "feature1Title": "Marathi-First Experience",
+    "feature1Desc": "Clear labels, large touch-friendly buttons, and easy switching with English.",
+    "feature2Title": "AI-Assisted Review",
+    "feature2Desc": "Backend-only Gemini API setup ready for document summaries and field guidance.",
+    "feature3Title": "Simple, Clean Architecture",
+    "feature3Desc": "Separate Next.js frontend, Express.js API backend, and MySQL database.",
+    "emailLabel": "Username / Email",
+    "emailPlaceholder": "demo@lokseva.example",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "••••••••",
+    "rememberMe": "Remember me",
+    "submitButton": "Sign In (Demo Dashboard)",
+    "phaseNote": "Phase 1 does not include live authentication logic yet. Click the button to open the demo dashboard layout.",
+    "supportLine": "Demo Project • Built for Technical Interview Assignment"
+  },
+  "dashboard": {
+    "title": "Dashboard Overview",
+    "subtitle": "Daily snapshot of income certificate applications and quick actions",
+    "newAppButton": "New Application",
+    "stats": {
+      "total": "Total Applications (Sample)",
+      "totalNote": "Placeholder count for Phase 1",
+      "pending": "Pending Verification",
+      "pendingNote": "Applications awaiting review",
+      "approved": "Approved Certificates",
+      "approvedNote": "Completed sample records",
+      "aiFlagged": "AI Notes",
+      "aiFlaggedNote": "Items flagged for quick check"
+    },
+    "quickActionsTitle": "Quick Actions",
+    "quickActionsSubtitle": "Common workflows for field workers",
+    "actions": {
+      "newAppTitle": "New Income Application",
+      "newAppDesc": "Capture applicant details and supporting documents.",
+      "verifyTitle": "Document Verification",
+      "verifyDesc": "Review pending applications and checklist items.",
+      "aiTitle": "AI Assistant",
+      "aiDesc": "Get Marathi guidance and structured application summaries."
+    },
+    "systemStatusTitle": "System Health Status",
+    "systemStatusSubtitle": "Live check of the Express API and MySQL connection",
+    "checkAgain": "Check Again",
+    "recentTitle": "Recent Applications (Sample UI Only)",
+    "recentSubtitle": "Fictional placeholder rows for layout preview",
+    "table": {
+      "appId": "Application ID",
+      "applicant": "Applicant",
+      "village": "Village / Taluka",
+      "income": "Annual Income",
+      "status": "Status"
+    },
+    "sampleStatus": {
+      "approved": "Approved",
+      "pending": "Pending",
+      "review": "In Review",
+      "info": "New"
+    }
+  },
+  "pages": {
+    "applications": {
+      "title": "Applications List",
+      "subtitle": "Search and manage all income certificate applications",
+      "emptyTitle": "Applications Module (Phase 1)",
+      "emptyDesc": "In the next phase, MySQL-backed records, search, filters, and status updates will appear here."
+    },
+    "newApplication": {
+      "title": "New Income Certificate Application",
+      "subtitle": "Page for capturing applicant details and documents",
+      "emptyTitle": "Application Intake Form (Phase 1)",
+      "emptyDesc": "In the next phase, a step-by-step Marathi form, document upload, and validation rules will be built here."
+    },
+    "verification": {
+      "title": "Document Verification",
+      "subtitle": "Review workspace for Talathi and field officers",
+      "emptyTitle": "Verification Workflow (Phase 1)",
+      "emptyDesc": "In the next phase, checklists for ration card, 7/12 extract, income declaration, and approval actions will live here."
+    },
+    "aiAssistant": {
+      "title": "AI Assistant",
+      "subtitle": "Marathi guidance and application summaries powered by Gemini API",
+      "emptyTitle": "AI Assistant Panel (Phase 1)",
+      "emptyDesc": "The Gemini API key stays strictly on the backend. Interactive Q&A and summaries will be added in the next phase."
+    },
+    "reports": {
+      "title": "Reports & Summary",
+      "subtitle": "Taluka and village-level processing insights",
+      "emptyTitle": "Reports Module (Phase 1)",
+      "emptyDesc": "In the next phase, daily, weekly, and monthly summaries with CSV/PDF export will be available here."
+    },
+    "settings": {
+      "title": "Settings",
+      "subtitle": "Language preferences, profile, and demo configuration",
+      "emptyTitle": "System Settings (Phase 1)",
+      "emptyDesc": "Marathi and English switching is active now. Profile and security settings will be added in upcoming phases."
+    }
+  }
+}

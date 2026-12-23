@@ -1,0 +1,205 @@
+{
+  "info": {
+    "name": "LokSeva AI — Demo API Collection",
+    "description": "Independent demonstration API collection for LokSeva AI (Maharashtra income certificate workflow). Not an official government portal.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" },
+    { "key": "applicationId", "value": "1" },
+    { "key": "documentId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Auth — Login (Shirur CLERK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json.token) pm.collectionVariables.set('token', json.token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"clerk.shirur@lokseva.example\",\n  \"password\": \"Demo@123\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "Auth — Login (Shirur SENIOR_CLERK)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"senior.shirur@lokseva.example\",\n  \"password\": \"Demo@123\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "Auth — Login (Shirur APPROVING_OFFICER)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"officer.shirur@lokseva.example\",\n  \"password\": \"Demo@123\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "Auth — Login (Niphad CLERK - Office 2)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"clerk.niphad@lokseva.example\",\n  \"password\": \"Demo@123\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "Auth — Get Current User",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/auth/me"
+      }
+    },
+    {
+      "name": "Dashboard Summary",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/dashboard"
+      }
+    },
+    {
+      "name": "Applications — List & Filter",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/applications?page=1&limit=10"
+      }
+    },
+    {
+      "name": "Applications — Create (Demo Case)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"applicantNameMr\": \"संतोष काळे (डेमो)\",\n  \"applicantNameEn\": \"Santosh Kale (Demo)\",\n  \"villageMr\": \"रांजणगाव\",\n  \"purposeMr\": \"शिष्यवृत्ती\",\n  \"incomePeriod\": \"FY 2025-26\",\n  \"annualIncome\": 85000,\n  \"incomeSourceMr\": \"शेती\",\n  \"completeReceivedDate\": \"2026-12-22\",\n  \"documentTypes\": [\"RATION_CARD\", \"INCOME_DECLARATION\"]\n}"
+        },
+        "url": "{{baseUrl}}/applications"
+      }
+    },
+    {
+      "name": "Applications — Detail",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/applications/{{applicationId}}"
+      }
+    },
+    {
+      "name": "Applications — Workflow Action",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"FORWARD\",\n  \"remarks\": \"प्राथमिक छाननी पूर्ण झाली आहे.\",\n  \"expected_version\": 1\n}"
+        },
+        "url": "{{baseUrl}}/applications/{{applicationId}}/action"
+      }
+    },
+    {
+      "name": "Documents — List & Checklist",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/applications/{{applicationId}}/documents"
+      }
+    },
+    {
+      "name": "Documents — View Protected Stream",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/documents/{{documentId}}/view"
+      }
+    },
+    {
+      "name": "Documents — Save Verification",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"verificationStatus\": \"VERIFIED\",\n  \"remarks\": \"मॅन्युअल तपासणी पूर्ण.\"\n}"
+        },
+        "url": "{{baseUrl}}/documents/{{documentId}}/verification"
+      }
+    },
+    {
+      "name": "AI Assist (Stage-Aware)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"forceRegenerate\": false,\n  \"officerNotes\": \"\"\n}"
+        },
+        "url": "{{baseUrl}}/applications/{{applicationId}}/ai-assist"
+      }
+    },
+    {
+      "name": "Summary PDF (Demo Only)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/applications/{{applicationId}}/summary-pdf"
+      }
+    },
+    {
+      "name": "Impact Metrics",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/metrics?days=all"
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 48%, #fffbeb 100%);
+    color: #0f172a;
+    min-height: 100vh;
+  }
+
+  /* High-visibility keyboard focus states for accessibility */
+  *:focus-visible {
+    outline: 3px solid #0f766e;
+    outline-offset: 2px;
+  }
+}
+
+/* Soft mint-and-cream surface helpers */
+.bg-app-gradient {
+  background: linear-gradient(135deg, #ecfdf5 0%, #f8fafc 45%, #fffbeb 100%);
+}
+
+.bg-hero-gradient {
+  background: linear-gradient(145deg, #0f766e 0%, #0d9488 55%, #115e59 100%);
+}
+
+/* Respect user reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
